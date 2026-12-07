@@ -1,0 +1,40 @@
+{
+  "//": "Chequeo de tipos de JavaScript con tsc (no hace falta TypeScript en el codigo). Copiar a la raiz como jsconfig.json. Dependencias de desarrollo: npm i -D --save-exact typescript @types/node. Para sacarle jugo, anotar con JSDoc (@param, @returns, @typedef) las funciones de la frontera: lo que entra por HTTP, lo que sale de la base, lo que cruza entre modulos. Empezar con strict en false y endurecer de a poco.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": [
+      "node"
+    ],
+    "maxNodeModuleJsDepth": 0
+  },
+  "include": [
+    "scripts/**/*.mjs",
+    "test/**/*.js",
+    "public/**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    ".deploy",
+    ".wrangler",
+    "dist",
+    "public/vendor",
+    "public/assets/vendor",
+    "referencia"
+  ]
+}

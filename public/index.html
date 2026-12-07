@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Olidex</title>
+  <meta name="description" content="Pokédex para chicos: buscá, juntá y ganá medallas. Funciona sin internet.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1C2B4A">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Olidex">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1 class="visual-oculto">Olidex, tu Pokédex</h1>
+    <div class="cabecera-fila">
+      <button id="btn-perfil" class="btn-perfil" type="button" aria-label="Mi perfil"></button>
+      <div class="buscador">
+        <label for="q" class="visual-oculto">Buscar un Pokémon</label>
+        <input id="q" type="search" maxlength="40" placeholder="Buscá un Pokémon" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div id="acciones" class="acciones"></div>
+    </div>
+    <div class="cabecera-fila segunda">
+      <div id="pestanas" class="pestanas" role="group" aria-label="Qué mostrar"></div>
+      <p id="contador" class="contador" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="principal">
+    <p id="estado-lista" class="estado-lista">Abriendo el álbum...</p>
+    <ul id="album" class="album"></ul>
+  </main>
+
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-nombre"></dialog>
+
+  <section id="quien-sos" class="pantalla" hidden aria-labelledby="quien-sos-titulo">
+    <h1 id="quien-sos-titulo">¿Quién sos?</h1>
+    <ul id="lista-perfiles" class="lista-perfiles"></ul>
+    <div class="quien-sos-instalar">
+      <button id="instalar-app" class="btn principal" type="button" hidden>Descargar app</button>
+    </div>
+    <div class="quien-sos-pie">
+      <p class="suave">Copia de seguridad: guardá todo en un archivo por si se borra la app o cambiás de tablet.</p>
+      <div class="botonera centrada">
+        <button id="copia-guardar" class="btn chico" type="button">Guardar copia</button>
+        <label class="btn chico" for="copia-archivo">Recuperar copia</label>
+        <input id="copia-archivo" class="visual-oculto" type="file" accept=".json,application/json">
+      </div>
+      <p><a class="enlace" href="/acerca.html">Acerca de Olidex: tus datos y de dónde sale todo</a></p>
+    </div>
+  </section>
+
+  <dialog id="juego" class="hoja ancha" aria-labelledby="juego-titulo"></dialog>
+
+  <dialog id="filtros" class="hoja ancha" aria-labelledby="filtros-titulo"></dialog>
+
+  <dialog id="mi-perfil" class="hoja ancha" aria-labelledby="mi-perfil-titulo"></dialog>
+
+  <dialog id="editor" class="hoja" aria-labelledby="editor-titulo"></dialog>
+
+  <dialog id="instalar" class="hoja chica" aria-labelledby="instalar-titulo"></dialog>
+
+  <dialog id="festejo" class="hoja chica festejo" aria-labelledby="festejo-titulo"></dialog>
+
+  <dialog id="confirmar" class="hoja chica" aria-labelledby="confirmar-texto">
+    <p id="confirmar-texto" class="confirmar-texto"></p>
+    <div class="botonera">
+      <button id="confirmar-no" class="btn" type="button">No</button>
+      <button id="confirmar-si" class="btn peligro" type="button">Sí</button>
+    </div>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

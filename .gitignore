@@ -1,0 +1,10 @@
+node_modules/
+.deploy/
+.csv-cache/
+/referencia/
+.impeccable/
+.env
+.env.*
+
+# Local Netlify folder
+.netlify

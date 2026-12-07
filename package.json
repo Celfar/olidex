@@ -1,0 +1,35 @@
+{
+  "name": "olidex",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Pokedex para chicos con perfiles y medallas. Sitio estatico instalable (PWA) en Netlify.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "datos": "node scripts/build-data.mjs",
+    "preparar": "node scripts/preparar-deploy.mjs",
+    "dev": "node scripts/preparar-deploy.mjs && node scripts/servir.mjs 8870",
+    "verificar": "node scripts/verificar.mjs",
+    "predeploy:borrador": "npm run verificar",
+    "deploy:borrador": "npx --yes netlify-cli@27.12.1 deploy --dir=.deploy",
+    "predeploy": "npm run verificar",
+    "deploy": "npx --yes netlify-cli@27.12.1 deploy --dir=.deploy --prod"
+  },
+  "calidad": {
+    "build": "preparar",
+    "minTests": 108,
+    "excluir": [
+      "referencia"
+    ]
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "typescript": "7.0.2"
+  }
+}
